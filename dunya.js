@@ -993,31 +993,40 @@ ypn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 /* BİRLİKTE YARIŞ: 2-4 cihaz tarayıcıdan tarayıcıya bağlanır (bag.js, Trystero). Birbirlerini herkese açık aracılarla bulurlar, bulma mesajları şifrelidir.
    Yalnız araba yeri, seçilen araba ve karakter gider; ad, ses, yazı gitmez.
    Oda ('k-'+S.es): ailenin uzun anahtarı, tanışan cihazlar bir daha resim yapmadan burada buluşur.
-   Kapı ('r-'+üç resim): yalnız anahtarı verir. İlk tanışmada herkes aynı resimleri yapar; sonra gelen için "Kişi ekle" resimleri gösterir.
+   Kapı ('r-'+üç resim): yalnız anahtarı verir. Her cihaz kendi üç resmini gösterir, biri ötekinin resimlerine dokunur. İkisi de aynı resimleri seçerse yine olur.
    Baş cihaz yok: herkes kendi seçimini yayar, aynı arabada küçük kimlik kazanır, yarışı küçük kimlikli seçen başlatır. */
 const YEM=['🦊','🐑','🐔','🐮','⭐','🍎','⚽','🌈','🎈'],YADQ=['Mavi','Sarı','Kırmızı','Yeşil','Kamyon','Roket'],yP=new Map();let yOd=null,yGon=null,yHal='',yKd=[],yBn='',yQ=null,yKp=null,yRs=[],yKt=0,yAy='',yBk=0,ySn=0,yNo=0,yQR=null;
 const yOk1=()=>[...yP.values()].filter(e=>e.ok),yAdi=e=>['Tilki','Eva','Ruby','Steve','Rafa'][e?e.h:0]||'Tilki',yYar=()=>yM===2&&!hud.classList.contains('ypa');
 const yYolla=(m,id)=>{try{yGon&&yP.size&&yGon.send(m,id?{target:id}:{}).catch(()=>{})}catch(e){}},yUz=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>(b%36).toString(36)).join('');
-const yCik=o=>{if(o)try{Promise.resolve(o.leave()).catch(()=>{})}catch(e){}},yKapiKes=()=>{const o=yKp;yKp=null;yRs=[];yKt=0;yAy='';yCik(o&&o.od)};
+const yCik=o=>{if(o)try{Promise.resolve(o.leave()).catch(()=>{})}catch(e){}},yKapiKes=()=>{const o=yKp;yKp=null;yRs=[];yKt=0;yAy='';if(o)o.l.forEach(yCik)};
 function yOdaKes(){yNo++;yP.clear();yGon=null;yQ=null;yBk=0;const o=yOd;yOd=null;yCik(o)}
 function yKes(){yOdaKes();yKapiKes();yHal=''}
 function yPen(ic,hal){hud.classList.add('ypa');yHal=hal;ypn.innerHTML=ic}
 /* e: tanışan bir aile var */
-const yAlt=e=>`<div class="yal"><button data-tek>${KK.I.back}Tek başına</button>${e&&!yRs.length?'<button data-ekle>+ Kişi ekle</button>':''}${e===1?'<button data-yeni>Yeni eşleşme</button>':''}</div>`,yKapiR=()=>yRs.length?`<div class="yks">${yRs.map(k=>`<i>${YEM[k]}</i>`).join('')}</div>`:'';
+const yAlt=e=>`<div class="yal"><button data-tek>${KK.I.back}Tek başına</button>${e&&e<3&&!yRs.length?'<button data-ekle>+ Kişi ekle</button>':''}${e===1||e===3?'<button data-yeni>Yeni eşleşme</button>':''}</div>`,yKapiR=()=>yRs.length?`<div class="yks">${yRs.map(k=>`<i>${YEM[k]}</i>`).join('')}</div>`:'';
 function yEslesme(){yKes();if(KK.S.es)yBag();else yKodSec()}
-function yKodSec(){yKd=[];const g=()=>`<div class="yks">${[0,1,2].map(i=>`<i>${yKd[i]===undefined?'':YEM[yKd[i]]}</i>`).join('')}</div>`;yPen(`<div id="ykg">${g()}</div><div class="yem">${YEM.map((e,i)=>`<button data-e="${i}" aria-label="Resim ${i+1}">${e}</button>`).join('')}</div>${yAlt()}`,'kod');yKodSec.g=g;KK.say('Öteki cihazdaki üç resme, aynı sırayla dokunun!')}
-function yKod(i){if(yHal!=='kod'||yKd.length>2)return;yKd.push(i);ypn.querySelector('#ykg').innerHTML=yKodSec.g();if(yKd.length===3)setTimeout(()=>{if(yHal!=='kod')return;yAy='';yKapi([...yKd]);yBekle()},500)}
-function yKisiEkle(){if(!KK.S.es)return;yAy='';const a=crypto.getRandomValues(new Uint8Array(3));yKapi([...a].map(b=>b%9));if(yHal==='oda')yOda();else yBekle();KK.say('Gelen kişi Birlikte’ye dokunsun, sonra bu üç resme!')}
-let yYuk=null;const yKitap=()=>window.KAG?Promise.resolve():yYuk=yYuk||new Promise((ok,no)=>{const s=document.createElement('script');s.src='bag.js';s.onload=()=>window.KAG?ok():no();s.onerror=()=>{yYuk=null;s.remove();no()};document.head.append(s)});
-const yKat=oda=>{const c={appId:'kup-kasifi-yaris2',password:'kk2'+oda,identity:'none',maxUsers:4};if(window.KAGR)c.relayConfig={urls:window.KAGR};return KAG.joinRoom(c,oda)},yKotu=()=>{yKes();yPanel(1);KK.say('Bağlanamadım. İnternet açık mı? Bir daha deneyin!')};
-function yBekle(){yBk=yBk||.01;yPen(`${yKapiR()}<div class="ybk"><img src="${yQR[0]}" alt=""><b><i></i><i></i><i></i></b><img src="${yQR[1]}" alt=""></div>${yAlt(KK.S.es?1:0)}`,'bekle')}
+function yKodSec(){yKd=[];const a=[...YEM.keys()],r=crypto.getRandomValues(new Uint32Array(3));yKapi([...r].map(n=>a.splice(n%a.length,1)[0]));
+ yPen(`<div class="yk2"><div><small>Bu cihazın resimleri</small>${yKapiR()}</div><div><small>Öteki cihazın resimleri</small><div id="ykg">${yKg()}</div></div></div><div class="yem">${YEM.map((e,i)=>`<button data-e="${i}" aria-label="Resim ${i+1}">${e}</button>`).join('')}</div><small class="ydr">${yDur()}</small>${yAlt(KK.S.es?3:0)}`,'kod');yBk=.01;KK.say('Öteki cihazda da Birlikte’ye dokunun. Sonra orada görünen üç resme burada dokunun. Birinizin yapması yeter!')}
+const yKg=()=>`<div class="yks">${[0,1,2].map(i=>`<i>${yKd[i]===undefined?'':YEM[yKd[i]]}</i>`).join('')}</div>`;
+/* üç resim dolunca o kapı da açılır; kendi kapımız açık kalır, ikisi birden dokunsa da buluşurlar. Yeni dokunuş baştan başlatır */
+function yKod(i){if(yHal!=='kod')return;if(yKd.length>2)yKd=[];yKd.push(i);ypn.querySelector('#ykg').innerHTML=yKg();if(yKd.length===3){yGr={g:0,b:0,k:0};yBk=.01;KK.say('Arıyorum!');yKapi([...yKd],1)}}
+function yKisiEkle(){if(!KK.S.es)return;if(yHal==='oda'){const a=[...YEM.keys()],r=crypto.getRandomValues(new Uint32Array(3));yKapi([...r].map(n=>a.splice(n%a.length,1)[0]));yOda();KK.say('Gelen kişi Birlikte’ye dokunsun, sonra bu üç resme!')}else yKodSec()}
+let yYuk=null;const yKitap=()=>window.KAG?Promise.resolve():yYuk=yYuk||new Promise((ok,no)=>{const s=document.createElement('script');s.src='bag.js?2';s.onload=()=>window.KAG?ok():no();s.onerror=()=>{yYuk=null;s.remove();no()};document.head.append(s)});
+/* aracılar elle yazılı: kitaplık onları appId'den seçer, appId değişince çalışan aracılar da değişirdi. İlk beşiyle iki gerçek iPad eşleşti */
+const YARC=['nostr.2h2o.io','relay.piazza.today','nostr.twinkle.lol','nostr.21crypto.ch','nostr-01.yakihonne.com','nos.lol','nostr.bitcoiner.social','relay.primal.net','relay.snort.social','nostr.0x7e.xyz'].map(a=>'wss://'+a);
+/* nerede takıldığını göstermek için: gör öteki cihazdan haber geldi, bag bağ kuruldu, kop kurulamadı */
+let yGr={g:0,b:0,k:0},yDs=0,yRtcS=null;const yRtc=()=>yRtcS=yRtcS||class extends RTCPeerConnection{constructor(...a){super(...a);this.addEventListener('connectionstatechange',()=>{const c=this.connectionState;if(c==='connected')yGr.b++;else if(c==='failed'&&this.gr)yGr.k++})}setRemoteDescription(...a){if(!this.gr){this.gr=1;yGr.g++;yGr.t=clock2()}return super.setRemoteDescription(...a)}},clock2=()=>performance.now()/1000;
+const yArSay=()=>{try{return Object.values(KAG.getRelaySockets()).filter(w=>w&&w.readyState===1).length}catch(e){return 0}},yTak=()=>!yGr.b&&yGr.g&&(yGr.k||clock2()-yGr.t>12);
+const yDur=()=>{const n=yArSay();return yGr.b?'Bağlandı':yTak()?'Öteki cihaz görüldü ama bağ kurulamadı. İkisi de aynı Wi-Fi’de mi?':yGr.g?'Öteki cihaz görüldü, bağlanıyor…':n?`İnternet tamam (${n}/${YARC.length}). Öteki cihaz bekleniyor…`:'Aracıya bağlanıyor…'};
+const yKat=oda=>{const c={rtcPolyfill:yRtc(),relayConfig:{urls:YARC},appId:'kup-kasifi-yaris2',password:'kk2'+oda,identity:'none',maxUsers:4};if(window.KAGR)c.relayConfig={urls:window.KAGR};return KAG.joinRoom(c,oda)},yKotu=()=>{yKes();yPanel(1);KK.say('Bağlanamadım. İnternet açık mı? Bir daha deneyin!')};
+function yBekle(){yBk=yBk||.01;yPen(`${yKapiR()}<div class="ybk"><img src="${yQR[0]}" alt=""><b><i></i><i></i><i></i></b><img src="${yQR[1]}" alt=""></div><small class="ydr">${yDur()}</small>${yAlt(KK.S.es?1:0)}`,'bekle')}
 /* kapı: anahtarı olan verir, kimsede yoksa hepsi en küçüğünde birleşir */
-async function yKapi(kd){yKapiKes();const K=yKp={od:null};yRs=kd;yKt=300;if(!KK.S.es)KK.say('Arıyorum. Öteki cihazda da aynı üç resme dokunun!');
- try{await yKitap();if(yKp!==K)return;const od=K.od=yKat('r-'+kd.join('')),g=od.makeAction('a');const ver=id=>{try{g.send({k:KK.S.es||(yAy=yAy||yUz()),e:KK.S.es&&!yAy?1:0},id?{target:id}:{}).catch(()=>{})}catch(e){}};
+async function yKapi(kd,ek){if(!ek||!yKp){yKapiKes();yGr={g:0,b:0,k:0};yKp={l:[],a:{}};yRs=kd}const K=yKp,ad=kd.join('');yKt=300;if(K.a[ad])return;K.a[ad]=1;
+ try{await yKitap();if(yKp!==K)return;const od=yKat('r-'+kd.join('')),g=od.makeAction('a');K.l.push(od);const ver=id=>{try{g.send({k:KK.S.es||(yAy=yAy||yUz()),e:KK.S.es&&!yAy?1:0},id?{target:id}:{}).catch(()=>{})}catch(e){}};
   od.onPeerJoin(({peerId:id})=>{if(yKp===K)ver(id)});
   g.onMessage((m,{peerId:id})=>{if(yKp!==K||!m||typeof m.k!=='string'||!/^[a-z0-9]{10,60}$/.test(m.k))return;const eski=KK.S.es,ben=KK.S.es||(yAy=yAy||yUz()),aile=!!eski&&!yAy;/* eski aile yeni anahtarı yener */const al=!!m.e!==aile?!!m.e:m.k<ben,k=al?m.k:ben;if(al&&m.e)yAy='';else if(al)yAy=m.k;if(!!m.e!==aile)yKt=Math.min(yKt,6);if(k!==eski){KK.S.es=k;KK.save();if(al&&eski)ver();yBag()}else if(!yOd)yBag()})}
  catch(e){if(yKp===K&&!KK.S.es)yKotu();else if(yKp===K)yKapiKes()}}
-async function yBag(){const v=yHal==='bekle';yOdaKes();const no=yNo,oda='k-'+KK.S.es;yBk=.01;yBekle();if(!v&&!yRs.length)KK.say('Arıyorum. Öteki cihazda da Birlikte’ye dokunun!');
+async function yBag(){const v=yHal==='bekle';yOdaKes();yGr={g:0,b:0,k:0};const no=yNo,oda='k-'+KK.S.es;yBk=.01;yBekle();if(!v&&!yRs.length)KK.say('Arıyorum. Öteki cihazda da Birlikte’ye dokunun!');
  try{await yKitap();if(no!==yNo)return;const od=yOd=yKat(oda),g=yGon=od.makeAction('m'),self=await od.getSelf();if(no!==yNo)return;yBn=self.peerId;
   const kat=id=>{if(no!==yNo||yP.has(id)||yP.size>2)return;yP.set(id,{id,h:0,on:{},ok:0,q:null,y:0});const S=KK.S;yYolla({t:'sel',h:S.hero|0,b:S.on.bas||'',s:S.on.sirt||'',q:yQ,y:yYar()?1:0},id)};
   od.onPeerJoin(({peerId:id})=>kat(id));
@@ -1041,8 +1050,8 @@ function ySec(q){if(yYar()||yOk1().some(e=>e.q===q)||q>3&&!sahip(q-2))return;yQ=
 /* herkes seçince küçük kimlikli başlatır; biri seçmezse Başla düğmesi seçenlerle başlatır */
 function yHazir(z){if(yYar()||yQ===null)return;const l=ySecen().sort((a,b)=>a.id<b.id?-1:1);if(l.length<2||new Set(l.map(e=>e.q)).size<l.length||!z&&(l.length<yUy().length+1||l[0].id!==yBn))return;const L=l.map(e=>[e.id,e.q]);yYolla({t:'bas',l:L});l.forEach(e=>{const x=yP.get(e.id);if(x)x.y=1});yQ=null;yKapiKes();yBasla(1,l.map(e=>({id:e.id,q:e.q})))}
 function yUzak(A,dt){/* öteki cihazın arabası: son haberden bu yana hızıyla ilerler, yumuşakça düzelir */A.hs+=A.hz*dt;const f=A.hs-A.s;if(Math.abs(f)>25)A.s=A.hs;else A.s+=A.hz*dt+f*Math.min(1,dt*6);A.v=A.hz;A.d+=(A.hd-A.d)*Math.min(1,dt*9);A.ph+=((A.hp||0)-A.ph)*Math.min(1,dt*9);A.y+=(A.hy-A.y)*Math.min(1,dt*14);const o=yYer(A.s,0);A.dn+=((-A.ph*.5-o.k*2.2)-A.dn)*Math.min(1,dt*9);if(A.tu>0){A.tu-=dt;if(Math.random()<dt*40){const n=yYer(A.s-2,A.d);bit(n.x,GY+A.y+.35,n.z,'#ff8a1f',[0,1.5,0],.45,.24,1)}}}
-function yAgTik(dt){if(yBk>0){const o=yBk;yBk+=dt;if(o<18&&yBk>=18){yBk=.02;KK.say(KK.S.es?'Hâlâ arıyorum. Öteki cihazda da Birlikte’ye dokunun! Olmazsa burada Kişi ekle’ye dokunun.':'Hâlâ arıyorum. Öteki cihazda Birlikte’ye, sonra Kişi ekle’ye dokunun. Oradaki resimleri burada yapın!')}}
- if(yKt>0&&(yKt-=dt)<=0&&KK.S.es){yKapiKes();if(yHal==='oda')yOda();else if(yHal==='bekle')yBekle()}
+function yAgTik(dt){if(yBk>0&&(yDs+=dt)>.7){yDs=0;const e=ypn.querySelector('.ydr'),t=yDur();if(e&&e.textContent!==t)e.textContent=t}if(yBk>0){const o=yBk;yBk+=dt;if(o<18&&yBk>=18){yBk=.02;KK.say(yTak()?'Öteki cihazı gördüm ama bağlanamadım. İki cihaz da aynı Wi-Fi’de olsun!':!yArSay()?'İnternete bağlanamıyorum. Wi-Fi açık mı?':KK.S.es?'Hâlâ arıyorum. Öteki cihazda da Birlikte’ye dokunun! Olmazsa burada Kişi ekle’ye dokunun.':'Hâlâ arıyorum. Öteki cihazda Birlikte’ye dokunun. Orada görünen üç resme burada dokunun!')}}
+ if(yKt>0&&(yKt-=dt)<=0&&KK.S.es){yKapiKes();if(yHal==='oda')yOda();else if(yHal==='bekle'||yHal==='kod')yBekle()}
  if(yP.size&&yM===2){ySn+=dt;if(ySn>.06){ySn=0;const A=yF.find(q=>q.ins===0),y=v=>Math.round(v*100)/100;if(A){const m={t:'p',s:y(A.s),d:y(A.d),v:y(A.v),p:y(A.ph),y:y(A.y),u:A.tu>0?1:0};for(const B of yF)if(B.uz&&yP.has(B.uz))yYolla(m,B.uz)}}}}
 
 function yKur(){yPist();yArabalar();yg.visible=true;hud.classList.add('yr');cam.far=190;sc.fog.near=70;sc.fog.far=170;/* arkada bekleyen arabalar görünsün */yM=0;yF=[];yT=-9;yBit=0;yA.forEach((A,i)=>{if(i>3){A.g.visible=A.go.visible=false;return}const n=i<2?i:3-(i-2);Object.assign(A,{s:3+(n>1?5:0),d:n%2?2.4:-2.4,v:0,y:0,p:0,ro:0,dn:0,ins:-1,tu:0});A.g.visible=A.go.visible=true});yHer.forEach(h=>h.parent&&h.parent.remove(h));yKar.forEach(g=>g.parent&&g.parent.remove(g));sur=yA[0];hud.classList.remove('arc');yb.textContent='';yo.innerHTML=yo.hh='';yPanel(1)}
