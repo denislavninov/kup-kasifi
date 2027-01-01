@@ -61,7 +61,9 @@ function motorAyar(k,calis){if(!motor)return;const v=abs(k.v),V=[0,10,19,29,47];
 const R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
 R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 let oran=min(devicePixelRatio||1,1.75);const kam=new T.PerspectiveCamera(60,1,.5,1400);
-function boyut(){R.setPixelRatio(oran);R.setSize(innerWidth,innerHeight,false);kam.aspect=innerWidth/innerHeight;kam.updateProjectionMatrix()}
+// Ana Ekran'dan açılan iPad uygulamasında sayfa durum çubuğu kadar kısa ölçülüyor, altta boş şerit kalıyor: ekranın gerçek boyunu kullan
+const tamBoy=()=>{const w=innerWidth,h=innerHeight;if(!(navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches))return h;const a=min(screen.width,screen.height),b=max(screen.width,screen.height),s=w>h?a:b;return abs(w-(w>h?b:a))<2&&s>h&&s-h<70?s:h};let boyH=0;
+function boyut(){boyH=tamBoy();document.documentElement.style.setProperty('--h',boyH+'px');R.setPixelRatio(oran);R.setSize(innerWidth,boyH,false);kam.aspect=innerWidth/boyH;kam.updateProjectionMatrix()}
 addEventListener('resize',boyut);boyut();
 $('c').addEventListener('webglcontextlost',e=>{e.preventDefault();kaydet();setTimeout(()=>location.reload(),300)});
 // yansıma: basit gökyüzü odası
@@ -277,7 +279,7 @@ addEventListener('pointermove',e=>{if(pt.has(e.pointerId)){const d=hangi(e.clien
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(SZ&&SZ.birak)SZ.birak.add(e.pointerId);if(pt.delete(e.pointerId))girdi()});
 const birak=()=>{pt.clear();for(const k in tus)tus[k]=0;girdi()};
 addEventListener('keydown',e=>{const t=TUS[e.key];if(t){tus[t]=1;girdi();if(ek=='hud')e.preventDefault()}if(e.key=='Escape'&&ek=='hud')dur()});addEventListener('keyup',e=>{const t=TUS[e.key];if(t){tus[t]=0;girdi()}});
-for(const t of['touchstart','touchmove','gesturestart','dblclick','contextmenu'])document.addEventListener(t,e=>{if(ek=='hud'||t!='touchstart')e.preventDefault()},{passive:false});
+for(const t of['touchstart','touchmove','gesturestart','dblclick','contextmenu'])document.addEventListener(t,e=>{if(t!='touchstart'||e.target.closest&&e.target.closest('#hud'))e.preventDefault()},{passive:false});
 for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,sesAc);
 
 /* ---- ekranlar ---- */
@@ -295,7 +297,9 @@ function basla(m,n){if(m=='sonsuz')return szBasla();SZ=null;mod=m;no=n;const pl=
 const don=()=>{if(SZ)szKaydet();mod=='pist'?pistYap():mod=='sonsuz'?menu('modlar'):bolumler(mod)},bastan=()=>{if(SZ)szKaydet();basla(mod,no)};
 const dur=()=>{if(ek!='hud'||O.son)return;durdu=true;$('fps').textContent=akic?akic+' kare/sn':'';ekran('ara')};
 bas('oyna',()=>menu('modlar'));bas('gar',()=>garaj());bas('mg',()=>bolumler('gosteri'));bas('my',()=>bolumler('yikim'));document.querySelectorAll('[data-git]').forEach(b=>bas(b,()=>{if(O.bak!==undefined){O.bak=undefined;O.koy()}menu(b.dataset.git)}));
-bas('dur',dur);bas('a_dv',()=>{durdu=false;son=0;ekran('hud')});bas('a_tk',bastan);bas('a_ev',don);bas('s_ev',don);bas('s_tk',bastan);bas('ms',()=>basla('sonsuz'));bas('mp',pistYap);
+// sürüş ekranında touchstart iptal edildiği için iPad click göndermez: bu düğmeler parmak değer değmez çalışır
+const dokun=(i,f)=>{$(i).addEventListener('pointerdown',e=>{e.preventDefault();sesAc();SES.tik();f()});$(i).addEventListener('click',e=>{if(!e.detail)f()})};
+dokun('dur',dur);bas('a_dv',()=>{durdu=false;son=0;ekran('hud')});bas('a_tk',bastan);bas('a_ev',don);bas('s_ev',don);bas('s_tk',bastan);bas('ms',()=>basla('sonsuz'));bas('mp',pistYap);
 $('pal').innerHTML=Object.keys(F.PARCA).map(c=>`<button data-c="${c}" aria-label="${F.PARCA[c][0]}">${PSIM[c]}<span>${F.PARCA[c][0]}</span></button>`).join('');
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pEkle(b.dataset.c)});bas('p_sur',pSur);
 bas('pps',e=>{const b=e.target.closest('button');if(!b)return;K.pist.s=+b.dataset.n;pGec=[];pTum=pD()?1:0;pYaz(pD());O.ilk=1});
@@ -303,7 +307,7 @@ bas('p_geri',()=>{const d=pD();if(!d&&pGec.length)pYaz(pGec.pop(),1);else if(d)p
 bas('p_sil',()=>{if(!pD())return;if(!pSil){pSil=1;pCiz();const b=++pBu;setTimeout(()=>{if(b==pBu&&pSil){pSil=0;pCiz()}},3500);return}pGec=[pD()];pYaz('');soz2('Geri al ile geri gelir')});
 bas('p_goz',()=>{pTum=pTum?0:1;pCiz()});bas('p_renk',()=>{K.pist.t[K.pist.s]=(K.pist.t[K.pist.s]+1)%TEMA.length;pYaz(pD())});
 {let p=null,x0=0;$('yap').addEventListener('pointerdown',e=>{if(e.target.id=='yap'){p=e.pointerId;x0=e.clientX}});addEventListener('pointermove',e=>{if(e.pointerId===p){pAci-=(e.clientX-x0)*.008;x0=e.clientX}});for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId===p)p=null})}bas('s_il',()=>basla(mod,no+1));
-for(const i of['muz','ses1'])bas(i,()=>{K.muz=K.muz?0:1;kaydet();muzCiz()});$('korna').addEventListener('pointerdown',()=>{sesAc();SES.korna()});$('kurtar').addEventListener('click',()=>{if(O.D&&!O.son&&!O.D.k.dongu){F.dogur(O.D,O.D.k);kamIlk=1}});
+const muzDegis=()=>{K.muz=K.muz?0:1;kaydet();muzCiz()};bas('muz',muzDegis);dokun('ses1',muzDegis);$('korna').addEventListener('pointerdown',()=>{sesAc();SES.korna()});dokun('kurtar',()=>{if(O.D&&!O.son&&!O.D.k.dongu){F.dogur(O.D,O.D.k);kamIlk=1;soz('Hop!')}});
 bas('hediye',()=>{if(K.hed==gun())return;K.hed=gun();K.para+=100;SES.takla();O.zip=7;sac(60,0,5,0,14,KONF,.7,1.6,9);menu()});
 $('menu').addEventListener('pointerdown',e=>{if(e.target.id=='menu'&&!O.zy){O.zip=8;sesAc();SES.korna()}});
 function garaj(){menu('garaj');garajCiz()}
@@ -344,7 +348,7 @@ function ciz(dt,t){const S=O;
  if((S.tur=='menu'||S.yap)&&motor)motor.g.gain.value*=.85;if(!(kare&1))muzikAyar();
  for(const m of S.M)if(m.bal){m.g.position.y=m.y0+sin(t*.6+m.t*20)*2;m.g.rotation.y=t*.1+m.t*9}
  tozAdim(durdu?0:dt);pM.material.uniforms.h.value=R.domElement.height/(2*Math.tan(kam.fov*PI/360));if(!window.__atla)R.render(S.S,kam)}
-function dongu(z){requestAnimationFrame(dongu);if(!hazir||document.hidden)return;const gec=son?(z-son)/1000:.016,dt=min(.1,gec);son=z;kare++;
+function dongu(z){requestAnimationFrame(dongu);if(!hazir||document.hidden)return;const gec=son?(z-son)/1000:.016,dt=min(.1,gec);son=z;kare++;if(kare%30==0&&tamBoy()!=boyH)boyut();
  // yavaş cihazda çözünürlüğü kıs
  if(gec<.2){topK+=gec;if(kare%45==0)akicilik()}else topK=0,kare=0;
  try{ciz(dt,z/1000);if(hata)hata-=.01}catch(e){console.error(e);if(++hata>30){hata=0;kaydet();try{menu()}catch(_){location.reload()}}}}
