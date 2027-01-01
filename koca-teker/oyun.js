@@ -344,5 +344,9 @@ function dongu(z){requestAnimationFrame(dongu);if(!hazir||document.hidden)return
  try{ciz(dt,z/1000);if(hata)hata-=.01}catch(e){console.error(e);if(++hata>30){hata=0;kaydet();try{menu()}catch(_){location.reload()}}}}
 (async()=>{try{await Promise.race([Promise.all([document.fonts.load("800 40px 'Baloo 2'",'Aşİ'),document.fonts.load("700 40px 'Baloo 2'",'Aşİ')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
  await new Promise(r=>setTimeout(r,30));try{resimler()}catch(e){console.error(e)}O=null;menu();hazir=true;requestAnimationFrame(dongu)})();
+// yeni sürüm: tarayıcının sakladığı eski sayfayı beklemeden geç; sürerken ya da pist dizerken bölme
+let yeniS='';const gec_=()=>{if(!yeniS||['hud','ara','son','yap'].includes(ek))return;try{if(sessionStorage.ktS==yeniS)return;sessionStorage.ktS=yeniS}catch(e){return}kaydet();location.replace('./?v='+yeniS)};
+const surumBak=()=>{if(!window.SURUM)return;fetch('surum.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!=window.SURUM){yeniS=j.v;gec_()}}).catch(()=>{})};
+surumBak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)surumBak()});for(const b of document.querySelectorAll('[data-git]'))b.addEventListener('click',gec_);
 window.KT={R,ses:()=>({A,TN,muz,motor,ana}),get O(){return O},basla,menu,garaj,bolumler,K,G,tus,ciz:(dt,t)=>ciz(dt,t),dur1:v=>hazir=v,SZ:()=>SZ,szEtap,pistYap};
 }
