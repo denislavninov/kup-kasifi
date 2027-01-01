@@ -77,7 +77,7 @@ function kur(el,dgs,uyr,parmakDegisti){degisti=dgs;uyar=uyr;
   // iPadOS'un el yazısı (Scribble) ve kaydırma hareketi çizgiyi yutmasın
   for(const t of['touchstart','touchmove','touchend'])el.addEventListener(t,e=>e.preventDefault(),{passive:false})}
 const png=c=>new Promise(r=>c.toBlob(b=>b?b.arrayBuffer().then(r,()=>r(null)):r(null),'image/png'));
-const coz=ab=>new Promise(r=>{if(!ab)return r(null);const u=URL.createObjectURL(new Blob([ab],{type:'image/png'})),i=new Image;i.onload=()=>{URL.revokeObjectURL(u);r(i)};i.onerror=()=>{URL.revokeObjectURL(u);r(null)};i.src=u});
+const coz=ab=>new Promise(r=>{if(!ab)return r(null);const u=URL.createObjectURL(new Blob([ab],{type:new Uint8Array(ab,0,1)[0]===82?'image/webp':'image/png'})),i=new Image;i.onload=()=>{URL.revokeObjectURL(u);r(i)};i.onerror=()=>{URL.revokeObjectURL(u);r(null)};i.src=u});
 return{kur,kat,yed,yeni,png,coz,EN,
   get alet(){return alet},set alet(a){alet=a},get renk(){return renk},set renk(r){renk=r},get boy(){return boy},set boy(b){boy=b},get ayna(){return ayna},set ayna(a){ayna=a},
   get arka(){return arka},set arka(a){arka=a},get parmak(){return parmak},set parmak(p){parmak=p},get kalemVar(){return kalemVar},get ciziyor(){return!!cz},
