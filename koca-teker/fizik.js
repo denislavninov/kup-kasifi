@@ -170,7 +170,7 @@ function adim(D,k,g,dt){
  const V=(k.hizT>0||nit)?42:D.tur=='yol'?31:25;
  if(k.yerde){
   if(nit)k.v+=(V-k.v)*1.6*dt+6*dt;
-  else if(g.gaz)k.v+=k.v<V?(4+(V-k.v)*.75)*dt:-(k.v-V)*1.2*dt;
+  else if(g.gaz)k.v+=k.v<V?(5+(V-k.v)*1)*dt:-(k.v-V)*1.2*dt;
   else k.v-=k.v*.55*dt;
   if(g.fren)k.v=k.v>.5?max(0,k.v-36*dt):max(-10,k.v-12*dt);
   k.v-=Z.e*6*dt*(k.v>12?1:0);
