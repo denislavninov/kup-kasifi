@@ -125,13 +125,13 @@ function bagla(M,A,x,y){
 const sar=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a},kis=(a,b)=>Math.max(-b,Math.min(b,a));
 // duruş: hareket adı ve zamana göre kök ve kemik açıları. yon: 0 önden, diğerleri yandan
 function durus(K,har,t,yon,T){
-  const kok={y:0,x:0,r:0,sx:1,sy:1,dalga:0},S=Math.sin,a=[],ayak=K.some(k=>k.tur==='bacak');
+  const DV=ISK.vurus!=null?ISK.vurus*Math.PI:T*8.4;const kok={y:0,x:0,r:0,sx:1,sy:1,dalga:0},S=Math.sin,a=[],ayak=K.some(k=>k.tur==='bacak');
   const f=t*9;let yukari=0,savur=0;
   if(har==='dur'){kok.sy=1+S(T*2.4)*.018;kok.sx=1-S(T*2.4)*.012}
   else if(har==='yuru'){if(ayak){kok.y=-Math.abs(S(f))*.035;kok.r=S(f)*.035}else{const u=Math.abs(S(f*.62));kok.y=-u*.14;kok.sy=.9+u*.16;kok.sx=1.08-u*.12;kok.r=S(f*.62)*.05}}
   else if(har==='zipla'){if(t<.16){kok.sy=1-t/.16*.24;kok.sx=1+t/.16*.14}else if(t<.72){const u=(t-.16)/.56;kok.y=-4*u*(1-u)*.62;kok.sy=1.1;kok.sx=.94;yukari=1}else{const u=Math.min(1,(t-.72)/.22);kok.sy=.78+.22*u;kok.sx=1.14-.14*u}}
   else if(har==='takla'){const u=Math.min(1,t/.95);kok.y=-4*u*(1-u)*.75;kok.r=yum(0,1,u)*Math.PI*2;yukari=.5}
-  else if(har==='dans'){const b=T*8.4;kok.y=-Math.abs(S(b))*.07;kok.r=S(b/2)*.13;kok.sy=1+S(b*2)*.045;kok.x=S(b/2)*.07}
+  else if(har==='dans'){const b=DV;kok.y=-Math.abs(S(b))*.07;kok.r=S(b/2)*.13;kok.sy=1+S(b*2)*.045;kok.x=S(b/2)*.07}
   else if(har==='uc'){kok.y=S(T*5)*.025;kok.r=.05}
   else if(har==='yuz'){kok.y=S(T*3)*.02;kok.dalga=.035}
   else if(har==='suzul'){kok.y=S(T*1.6)*.04;kok.r=S(T*.9)*.13}
@@ -145,7 +145,7 @@ function durus(K,har,t,yon,T){
     if(k.tur==='bacak'){const o=yon?1:.34;
       if(har==='yuru'){r[0]=S(f+g)*.55*o;r[1]=Math.max(0,S(f+g+1.9))*.75*o*(yon||1);if(!yon)sy=1-Math.max(0,S(f+g))*.22}
       else if(har==='zipla'&&yukari){r[0]=y*.35;r[1]=-y*.5}
-      else if(har==='dans'){r[0]=S(T*8.4+g)*.3;sy=1-Math.max(0,S(T*8.4+g))*.2}
+      else if(har==='dans'){r[0]=S(DV+g)*.3;sy=1-Math.max(0,S(DV+g))*.2}
       else if(har==='yuz'){r[0]=S(T*9+g)*.38;r[1]=S(T*9+g-1)*.3}
       else if(har==='suzul'){r[0]=S(T*2+g)*.25;r[1]=S(T*2+g-1)*.2}
       else if(har==='uc'){r[0]=(yon||0)*.35+S(T*5+g)*.12}
@@ -153,7 +153,7 @@ function durus(K,har,t,yon,T){
     else if(k.tur==='kol'){const i=kol++;
       if(har==='yuru')r[0]=S(f+(i%2?0:Math.PI))*.42,r[1]=S(f+(i%2?0:Math.PI)-.7)*.2;
       else if(har==='zipla'||har==='takla')r[0]=yukari?hedef(1)*.85:0;
-      else if(har==='dans'){const u=.5+.5*S(T*4.2+(i%2)*Math.PI);r[0]=hedef(1.15)*u+y*.15;r[1]=S(T*8.4)*.35}
+      else if(har==='dans'){const u=.5+.5*S(DV/2+(i%2)*Math.PI);r[0]=hedef(.62)*u+y*.12;r[1]=S(DV)*.2}
       else if(har==='selam'&&i===0){r[0]=hedef(1.1)*yum(0,.3,t)*(1-yum(1.5,1.8,t));r[1]=S(t*13)*.42}
       else if(har==='buyu'){r[0]=hedef(i%2?.55:.95)*yum(0,.35,t)*(1-yum(2,2.4,t));r[1]=S(t*9+i)*.22}
       else if(har==='don')r[0]=hedef(.25)*savur;
@@ -165,8 +165,8 @@ function durus(K,har,t,yon,T){
     else if(k.tur==='kuyruk'){const hiz=har==='yuru'||har==='dans'||har==='yuz'?8:har==='gidik'?16:3.2,gen=har==='dur'?.11:.2;for(let s=0;s<k.n;s++)r[s]=S(T*hiz-s*.8)*gen}
     else if(k.tur==='kulak'){const hiz=har==='dur'||har==='suzul'?2.4:9;r[0]=S(T*hiz)*.09-(har==='zipla'&&yukari?y*.25:0);r[1]=S(T*hiz-.8)*.14}
     else if(k.tur==='etek'){const hiz=har==='dur'?2.2:har==='yuru'?9:har==='dans'?8.4:har==='suzul'||har==='yuz'?3:6,gen=har==='dur'?.035:har==='dans'?.13:.08;
-      for(let s=0;s<k.n;s++)r[s]=S(T*hiz-s*1.1)*gen;sx=1+savur*.5+(har==='dans'?Math.abs(S(T*8.4))*.14:0)+(yukari?.22:0)+(har==='uc'?.12:0);sy=1-savur*.14}
-    else if(k.tur==='bas'){r[0]=har==='dans'?S(T*8.4)*.17:har==='yuru'?S(f)*.05:har==='gidik'?S(t*30)*.1:S(T*1.3)*.045}
+      for(let s=0;s<k.n;s++)r[s]=S(T*hiz-s*1.1)*gen;sx=1+savur*.5+(har==='dans'?Math.abs(S(DV))*.14:0)+(yukari?.22:0)+(har==='uc'?.12:0);sy=1-savur*.14}
+    else if(k.tur==='bas'){r[0]=har==='dans'?S(DV)*.17:har==='yuru'?S(f)*.05:har==='gidik'?S(t*30)*.1:S(T*1.3)*.045}
     a.push({r,sx,sy})}
   return{kok,a}}
 

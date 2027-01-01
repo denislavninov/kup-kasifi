@@ -15,27 +15,37 @@ function goster(ad){ekran=ad;document.querySelectorAll('.ek').forEach(e=>e.class
 function kapat(){$('#pen').classList.remove('ac')}
 function pencere(...ic){const p=$('#penIc');p.replaceChildren(...ic);$('#pen').classList.add('ac')}
 $('#pen').addEventListener('click',e=>{if(e.target.id==='pen'&&!$('#yaz'))kapat()});
-const karakterYap=async k=>{const[ci,bo]=await Promise.all([KAGIT.coz(k.cizgi),KAGIT.coz(k.boya)]);return OYUN.karakter({ci,bo,kemik:k.kemik,yuz:k.yuz,yon:k.yon})};
+const karakterYap=async k=>{const[ci,bo]=await katman(k);return OYUN.karakter({ci,bo,duz:k.duz,oran:k.oran,kemik:k.kemik,yuz:k.yuz,yon:k.yon})};
 
 // ---- ana ekran
 const FIKIR=['Buz prensesi çiz, pelerini de olsun','Kristal taçlı bir kraliçe çiz','Karda kayan bir penguen çiz','Elbisesi yıldızlı bir prenses çiz','Uçan bir kedi çiz','Sihirli değnekli bir peri çiz','Kardan bir dost çiz, şapkası da olsun','Boynuzu parlayan bir tek boynuzlu at çiz','Kocaman örgülü saçlı bir kahraman çiz','Kanatlı minik bir ejderha çiz','Buzda dans eden iki ayaklı bir tilki çiz','Deniz kızı çiz, kuyruğu pullu olsun','Çiçeklerden elbise giyen bir prenses çiz','Taç takmış bir kurbağa çiz','Karlar ülkesinden bir geyik çiz','Kelebek kanatlı bir kız çiz','Bulutların prensini çiz','Balo için en süslü elbiseyi çiz','Ayakları olan bir pasta çiz','Gökkuşağı saçlı bir şarkıcı çiz','Ay prensesi çiz','Pelerinli süper bir tavşan çiz','Gülümseyen bir kar tanesi çiz','Kendini prenses olarak çiz'];
 let fk=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%FIKIR.length,evTur=0;
 async function ev(){const tur=++evTur;OYUN.bosalt();goster('ev');simdi=null;liste=(await DB.hepsi().catch(()=>[]))||[];if(tur!==evTur||ekran!=='ev')return;
-  if(!liste.some(k=>k.id==='ornek')&&!silindi('ornek')){await ornekKur();if(tur!==evTur||ekran!=='ev')return}
+  await hazirKur();if(tur!==evTur||ekran!=='ev')return;
   liste.sort((a,b)=>b.tarih-a.tarih);const kar=liste.filter(k=>k.tur==='karakter'),tas=liste.find(k=>k.id==='taslak'),E=$('#ev');E.replaceChildren();
   const k=yap('div','kapak'),y=yap('div','yz','<h1>Canlı Defter</h1><p>Kendi karakterini çiz. Yürüsün, dans etsin, kar büyüsü yapsın!</p>'),c=yap('div','canli');y.append(dugme('dg a',ik('kalem')+'Yeni karakter çiz',()=>cizAc(null)));if(tas)y.append(dugme('dg s',ik('geri')+'Yarım kalana dön',()=>cizAc(tas)));c.append(glcv);k.append(y,c);
   const f=yap('div','fikir'),fb=yap('b');fb.textContent=FIKIR[fk];f.append(yap('span','','Bugünün fikri:'),fb,dugme('dg',ik('zar')+'Başka',()=>{fk=(fk+1)%FIKIR.length;fb.textContent=FIKIR[fk]}),dugme('dg',ik('kalem')+'Çiz',()=>cizAc(null,FIKIR[fk])));
-  const a=yap('div','albm');for(const q of liste){if(q.id==='taslak')continue;const b=dugme('kart'+(q.tur==='arka'?' arka':''),'',()=>secenek(q),q.tur==='arka'?'Sahne resmi':'Karakter');const i=new Image;i.src=q.kucuk;i.alt='';b.append(i);if(q.id==='ornek')b.append(yap('span','','Lila, örnek'));else if(q.tur==='arka')b.append(yap('span','','Sahne'));a.append(b)}
+  const a=yap('div','albm');for(const q of liste){if(q.id==='taslak')continue;const b=dugme('kart'+(q.tur==='arka'?' arka':''),'',()=>secenek(q),q.tur==='arka'?'Sahne resmi':'Karakter');const i=new Image;i.src=q.kucuk;i.alt='';b.append(i);if(q.hazir)b.append(yap('span','',HAZIR[q.hazir].ad));else if(q.tur==='arka')b.append(yap('span','','Sahne'));a.append(b)}
   const v=yap('details','veli','<summary>Anne ve babalar için</summary><p>Çizimler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez. Kaybolmamaları için sayfayı Ana Ekrana ekleyin ve hep oradan açın.</p><p>Hızlı çizerken çizgi atlarsa iPad Ayarlar, Apple Pencil bölümünde El Yazısı (Scribble) özelliğini kapatın.</p>');
   E.append(k,f,yap('h2','','Albümüm'),a,v);
   if(kar[0]&&glVar){const ch=await karakterYap(kar[0]);if(tur!==evTur||ekran!=='ev'||!ch){if(ch)OYUN.bosluk(ch);return}onizle(ch)}}
 function onizle(ch){OYUN.bosalt();OYUN.S.tur='onizleme';OYUN.S.sahne=null;OYUN.S.oy=[OYUN.oyuncu(ch,0,0)];OYUN.boyut();OYUN.onYer()}
-const silindi=i=>{try{return localStorage.canliDefterOrnekSil==='1'}catch{return false}};
-async function ornekKur(){const o=ORNEK(),M=OYUN.alfa(o.ci,o.bo),k={id:'ornek',tur:'karakter',tarih:1,cizgi:await KAGIT.png(o.ci),boya:await KAGIT.png(o.bo),kemik:ISK.tahmin(M),yuz:o.yuz,yon:0};k.kucuk=kucuk(OYUN.resim(M,o.ci,o.bo),o.yuz);liste.push(k);await DB.yaz(k).catch(()=>{})}
-function kucuk(R,yuz=[]){const c=KAGIT.yeni(360,360),s=Math.min(360/R.w,360/R.h);c.x.translate((360-R.w*s)/2,(360-R.h*s)/2);c.x.scale(s,s);c.x.drawImage(R.c,0,0,R.w,R.h);c.x.translate(-R.x0,-R.y0);for(const y of yuz){const d=(a,b,g,e=0)=>c.x.drawImage(SAHNE.par(a),y.x-y.b*b,y.y-y.b*b+e,2*y.b*b,2*y.b*b);if(y.tur==='goz'){d('goz',1);d('bebek',.58)}else d('agiz',1)}return c.toDataURL('image/png')}
+// ---- hazır karakterler: resimleri karakter/ klasöründe, kayıtta yalnız iskeletleri durur
+const km=(tur,...p)=>({tur,p}),kpk=(kp,...l)=>l.map(([x,y,b])=>({tur:'kapak',x,y,b,kp}));
+const HAZIR={lila:{ad:'Lila',yon:0,kemik:()=>[km('kol',[708,455],[600,575],[465,705]),km('kol',[892,455],[1000,575],[1135,705]),km('etek',[800,600],[800,850],[800,1095]),km('bas',[800,410],[800,90])],yuz:()=>kpk(['#ffd0b6','#5a2a2c'],[756,262,36],[844,262,36])},
+ defne:{ad:'Defne',yon:0,kemik:()=>[km('kol',[700,455],[590,585],[465,705]),km('kol',[900,455],[1010,585],[1135,705]),km('bacak',[764,905],[750,1130]),km('bacak',[836,905],[850,1130]),km('etek',[800,610],[800,740],[800,880]),km('bas',[800,410],[800,90])],yuz:()=>kpk(['#dca173','#3a1a14'],[756,262,36],[844,262,36])},
+ pamuk:{ad:'Pamuk',yon:1,oran:.74,kemik:()=>[km('bacak',[575,780],[572,1070]),km('bacak',[645,800],[650,1040]),km('bacak',[893,780],[892,1070]),km('bacak',[965,800],[970,1040]),km('kuyruk',[570,690],[450,570],[270,400]),km('bas',[1060,620],[1092,270])],yuz:()=>kpk(['#dbe7f8','#131c3c'],[1010,418,50],[1174,418,50])}};
+const hazirAl=ad=>fetch('karakter/'+ad+'.webp').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()});
+// çizimin katmanları: hazır karakterin resmi boya katmanına gelir
+const katman=async k=>k.hazir?[null,await KAGIT.coz(await hazirAl(k.hazir))]:Promise.all([KAGIT.coz(k.cizgi),KAGIT.coz(k.boya)]);
+const verilen=()=>{try{return JSON.parse(localStorage.canliDefterHazir||'[]')}catch{return[]}};
+async function hazirKur(){const v=verilen(),e=liste.find(k=>k.id==='ornek');if(e&&e.tarih===1){await DB.sil('ornek').catch(()=>{});liste=liste.filter(k=>k!==e)} // dokunulmamış eski örnek yenisine yer açar
+  let t=3;for(const ad in HAZIR){const h=HAZIR[ad],id='hazir-'+ad;if(!v.includes(ad)&&!liste.some(k=>k.id===id)){const k={id,tur:'karakter',tarih:t,hazir:ad,duz:true,oran:h.oran,kemik:h.kemik(),yuz:h.yuz(),yon:h.yon,kucuk:'karakter/'+ad+'-kart.webp'};liste.push(k);await DB.yaz(k).catch(()=>{})}t--}
+  try{localStorage.canliDefterHazir=JSON.stringify(Object.keys(HAZIR))}catch{}}
+function kucuk(R,yuz=[]){const c=KAGIT.yeni(360,360),s=Math.min(360/R.w,360/R.h);c.x.translate((360-R.w*s)/2,(360-R.h*s)/2);c.x.scale(s,s);c.x.drawImage(R.c,0,0,R.w,R.h);c.x.translate(-R.x0,-R.y0);for(const y of yuz){if(y.tur==='kapak')continue;const d=(a,b,g,e=0)=>c.x.drawImage(SAHNE.par(a),y.x-y.b*b,y.y-y.b*b+e,2*y.b*b,2*y.b*b);if(y.tur==='goz'){d('goz',1);d('bebek',.58)}else d('agiz',1)}return c.toDataURL('image/png')}
 function secenek(k){const b=yap('h2');b.textContent=k.tur==='arka'?'Sahne resmin':'Ne yapalım?';const i=new Image;i.src=k.kucuk;i.style.cssText='height:min(34vh,260px);object-fit:contain';const s=yap('div','sat');
   if(k.tur==='karakter')s.append(dugme('dg a',ik('oynat')+'Oynat',()=>sahneSec(k)),dugme('dg',ik('selam')+'Kol ve bacakları',()=>kemikAc(k)));
-  s.append(dugme('dg',ik('kalem')+'Çizimi düzelt',()=>cizAc(k)),dugme('dg',ik('sil')+'Sil',()=>{const e=yap('h2','','Silinsin mi? Geri gelmez.'),t=yap('div','sat');t.append(dugme('dg s','Hayır, kalsın',kapat),dugme('dg',ik('sil')+'Evet, sil',async()=>{await DB.sil(k.id).catch(()=>{});if(k.id==='ornek')try{localStorage.canliDefterOrnekSil='1'}catch{}ev()}));pencere(e,t)}));pencere(b,i,s)}
+  s.append(dugme('dg',ik('kalem')+(k.hazir?'Üstüne çiz':'Çizimi düzelt'),()=>cizAc(k)),dugme('dg',ik('sil')+'Sil',()=>{const e=yap('h2','','Silinsin mi? Geri gelmez.'),t=yap('div','sat');t.append(dugme('dg s','Hayır, kalsın',kapat),dugme('dg',ik('sil')+'Evet, sil',async()=>{await DB.sil(k.id).catch(()=>{});ev()}));pencere(e,t)}));pencere(b,i,s)}
 
 // ---- çizim ekranı
 const RENK=['#22313f','#8a5638','#ff3b4e','#ff8a3d','#ffd15c','#3fae5a','#8fe0c0','#3fb8d8','#bfe8ff','#3f6bff','#8f5ae0','#d5c0ff','#ff6fae','#ffc2d6','#ffd9c2','#c98a63','#ffffff','gok'];
@@ -56,15 +66,16 @@ function cizKur(){const u=$('#cizUst'),b=(id,c,i,f,ad)=>{const q=dugme(c,i,f,ad)
 let sonKalem=0;addEventListener('pointerdown',e=>{if(e.pointerType==='pen')sonKalem=Date.now()},true);addEventListener('pointermove',e=>{if(e.pointerType==='pen'&&e.buttons)sonKalem=Date.now()},true);
 // kalem çizerken avuç içi düğmelere basmasın
 addEventListener('click',e=>{if(e.pointerType==='touch'&&ekran==='ciz'&&(KAGIT.ciziyor||Date.now()-sonKalem<350)&&!$('#pen').classList.contains('ac')){e.stopPropagation();e.preventDefault()}},true);
-async function cizAc(k,fikir,tur='karakter'){evTur++;OYUN.bosalt();goster('ciz');clearTimeout(taslakT);simdi=k?{...k}:{id:null,tur};if(simdi.id==='taslak'){simdi.id=simdi.asil||null;simdi.tur=k.asilTur||'karakter'}
+async function cizAc(k,fikir,tur='karakter'){evTur++;OYUN.bosalt();goster('ciz');clearTimeout(taslakT);simdi=k?{...k}:{id:null,tur};if(k&&k.hazir){const b=await hazirAl(k.hazir).catch(()=>null);if(!b){ipucu('Resim açılamadı, interneti kontrol et.');return ev()}simdi={id:null,tur:'karakter',duz:true,oran:k.oran,kemik:k.kemik,yuz:k.yuz,yon:k.yon,cizgi:null,boya:b}} // hazır karakterin kendisi bozulmaz, kopyası çizilir
+  if(simdi.id==='taslak'){simdi.id=simdi.asil||null;simdi.tur=k.asilTur||'karakter'}
   KAGIT.arka=simdi.tur==='arka';KAGIT.ayna=false;$('#kalip').classList.remove('ac');KAGIT.alet='kalem';KAGIT.renk=RENK[0];$('#bKalip').style.display=KAGIT.arka?'none':'';$('#cizYazi').textContent=fikir||simdi.fikir||(KAGIT.arka?'Kendi sahneni çiz':'');simdi.fikir=fikir||simdi.fikir;$('#bBitti').innerHTML=KAGIT.arka?ik('tamam')+'Sahne hazır':ik('oynat')+'Canlandır';rayGuncel();await KAGIT.yukle(simdi.cizgi,simdi.boya);rayGuncel()}
-async function taslakYaz(){clearTimeout(taslakT);if(ekran!=='ciz'||!simdi||!KAGIT.geriVar||KAGIT.bosMu())return;const s=simdi,v=await KAGIT.veri();if(simdi!==s)return;await DB.yaz({id:'taslak',tarih:Date.now(),tur:'taslak',asil:s.id,asilTur:s.tur,fikir:s.fikir,kemik:s.kemik,yuz:s.yuz,yon:s.yon,...v}).catch(()=>{})}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){taslakYaz();SES.sus()}});addEventListener('pagehide',()=>taslakYaz());
+async function taslakYaz(){clearTimeout(taslakT);if(ekran!=='ciz'||!simdi||!KAGIT.geriVar||KAGIT.bosMu())return;const s=simdi,v=await KAGIT.veri();if(simdi!==s)return;await DB.yaz({id:'taslak',tarih:Date.now(),tur:'taslak',asil:s.id,asilTur:s.tur,fikir:s.fikir,kemik:s.kemik,yuz:s.yuz,yon:s.yon,duz:s.duz,oran:s.oran,...v}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){taslakYaz()}});addEventListener('pagehide',()=>taslakYaz());
 async function bitti(){if(kaydediyor)return;if(KAGIT.bosMu()){ipucu('Önce kâğıda bir şey çiz.');return}kaydediyor=1;clearTimeout(taslakT);try{
   const v=await KAGIT.veri(),s=simdi,yeni=!s.id;Object.assign(s,v,{id:s.id||'c'+Date.now(),tarih:Date.now()});delete s.asil;delete s.asilTur;
   if(s.tur==='arka'){const c=KAGIT.yeni(360,270);c.x.fillStyle='#fff';c.x.fillRect(0,0,360,270);c.x.drawImage(KAGIT.yed.boya,0,0,360,270);c.x.drawImage(KAGIT.yed.cizgi,0,0,360,270);s.kucuk=c.toDataURL('image/jpeg',.85);await kaydet(s);const o=arkaDonus;arkaDonus=null;if(o)sahneBasla(o,'oz',s);else ev();return}
   const M=OYUN.alfa(KAGIT.yed.cizgi,KAGIT.yed.boya);if(!M){ipucu('Çizimin biraz daha büyük olsun.');return}
-  const ilk=!s.kemik;if(ilk)s.kemik=ISK.tahmin(M);s.yuz=s.yuz||[];s.yon=s.yon||0;s.kucuk=kucuk(OYUN.resim(M,KAGIT.yed.cizgi,KAGIT.yed.boya),s.yuz);await kaydet(s);SES.canlan();await kemikAc(s,ilk)}
+  const ilk=!s.kemik;if(ilk)s.kemik=ISK.tahmin(M);s.yuz=s.yuz||[];s.yon=s.yon||0;s.kucuk=kucuk(OYUN.resim(M,KAGIT.yed.cizgi,KAGIT.yed.boya,s.duz),s.yuz);await kaydet(s);SES.canlan();await kemikAc(s,ilk)}
   catch(e){console.error(e);ipucu('Kaydedemedim, bir daha dene.')}finally{kaydediyor=null}}
 async function kaydet(s){try{await DB.yaz(s);await DB.sil('taslak')}catch(e){console.error(e);ipucu('Bu çizim cihaza kaydedilemedi. Yer kalmamış olabilir.',6)}}
 
@@ -80,7 +91,7 @@ function kemikKur(){const p=$('#parcalar');for(const[t,ad,c,ip]of PARCA){const b
   const son=e=>{if(!kCz||kCz.id!==e.pointerId)return;const c=kCz;kCz=null;if(e.type==='pointerup')kemikBitir(c.p);else kemikCiz()};el.addEventListener('pointerup',son);el.addEventListener('pointercancel',son)}
 function kemikBitir(p){const a=p[0],o=ISK.ornekle(p,9),yuzMu=kTur==='goz'||kTur==='agiz',h=(KM.y1-KM.y0)*ISK.G;
   if(o.L<34){ // dokunuş: önce var olanı sil
-    let n=simdi.yuz.findIndex(y=>Math.hypot(y.x-a[0],y.y-a[1])<y.b+16);if(n>=0){simdi.yuz.splice(n,1);SES.pop();return kemikYenile()}
+    let n=simdi.yuz.findIndex(y=>y.tur!=='kapak'&&Math.hypot(y.x-a[0],y.y-a[1])<y.b+16);if(n>=0){simdi.yuz.splice(n,1);SES.pop();return kemikYenile()}
     if(yuzMu){if(!KM.m[ISK.hucre(KM,a[0],a[1])]){ipucu('Karakterin üstüne dokun.');return kemikCiz()}if(kTur==='agiz')simdi.yuz=simdi.yuz.filter(y=>y.tur!=='agiz');if(simdi.yuz.length<9)simdi.yuz.push({tur:kTur,x:a[0],y:a[1],b:Math.max(14,Math.min(46,h*(kTur==='goz'?.032:.036)))});SES.pop();return kemikYenile()}
     n=-1;let d=46;simdi.kemik.forEach((k,i)=>{for(const q of ISK.ornekle(k.p,24).p){const u=Math.hypot(q[0]-a[0],q[1]-a[1]);if(u<d){d=u;n=i}}});if(n>=0){simdi.kemik.splice(n,1);SES.pop();return kemikYenile()}
     ipucu(PARCA.find(q=>q[0]===kTur)[3]);return kemikCiz()}
@@ -92,12 +103,12 @@ function kemikBitir(p){const a=p[0],o=ISK.ornekle(p,9),yuzMu=kTur==='goz'||kTur=
   simdi.kemik.push({tur:kTur,p:ISK.yonver(KM,kTur,o.p)});SES.pop();kemikYenile()}
 function parcaGuncel(){document.querySelectorAll('.pr').forEach(b=>b.classList.toggle('sec',b.dataset.t===kTur));document.querySelectorAll('.yn button').forEach(b=>b.classList.toggle('sec',+b.dataset.y===(simdi.yon||0)))}
 function kemikCiz(){const c=$('#kemikCv').getContext('2d');c.clearRect(0,0,KW,KH);if(!kImg)return;if(kImg[1])c.drawImage(kImg[1],0,0,KW,KH);if(kImg[0])c.drawImage(kImg[0],0,0,KW,KH);
-  for(const y of simdi.yuz){const d=(a,b)=>c.drawImage(SAHNE.par(a),y.x-y.b*b,y.y-y.b*b,2*y.b*b,2*y.b*b);if(y.tur==='goz'){d('goz',1);d('bebek',.58)}else d('agiz',1)}
+  for(const y of simdi.yuz){if(y.tur==='kapak')continue;const d=(a,b)=>c.drawImage(SAHNE.par(a),y.x-y.b*b,y.y-y.b*b,2*y.b*b,2*y.b*b);if(y.tur==='goz'){d('goz',1);d('bebek',.58)}else d('agiz',1)}
   c.lineCap=c.lineJoin='round';const ciz=(p,r)=>{for(const[k,s]of[[26,'#fff'],[15,r]]){c.strokeStyle=s;c.lineWidth=k;c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke()}};
   const renk=t=>PARCA.find(q=>q[0]===t)[2];for(const k of simdi.kemik){ciz(k.p,renk(k.tur));for(const[q,r]of[[k.p[0],20],[k.p[k.p.length-1],13]]){c.fillStyle='#fff';c.beginPath();c.arc(...q,r+5,0,7);c.fill();c.fillStyle=renk(k.tur);c.beginPath();c.arc(...q,r,0,7);c.fill()}}
   if(kCz&&kCz.p.length>1&&kTur!=='goz'&&kTur!=='agiz')ciz(kCz.p,renk(kTur))}
-function kemikYenile(){parcaGuncel();kemikCiz();const ch=OYUN.karakter({M:KM,R:KR,kemik:simdi.kemik,yuz:simdi.yuz,yon:simdi.yon}),o=OYUN.S.oy[0];if(o)o.ch=ch;else onizle(ch)}
-async function kemikAc(k,ilk){evTur++;simdi={...k,kemik:(k.kemik||[]).slice(),yuz:(k.yuz||[]).slice()};kImg=await Promise.all([KAGIT.coz(k.cizgi),KAGIT.coz(k.boya)]);KM=OYUN.alfa(...kImg);if(!KM)return ev();KR=OYUN.resim(KM,...kImg);OYUN.bosalt();goster('kemik');$('#on').append(glcv);kTur='kol';kemikYenile();
+function kemikYenile(){parcaGuncel();kemikCiz();const ch=OYUN.karakter({M:KM,R:KR,kemik:simdi.kemik,yuz:simdi.yuz,yon:simdi.yon,oran:simdi.oran}),o=OYUN.S.oy[0];if(o)o.ch=ch;else onizle(ch)}
+async function kemikAc(k,ilk){evTur++;simdi={...k,kemik:(k.kemik||[]).slice(),yuz:(k.yuz||[]).slice()};kImg=await katman(k);KM=OYUN.alfa(...kImg);if(!KM)return ev();KR=OYUN.resim(KM,...kImg,k.duz);OYUN.bosalt();goster('kemik');$('#on').append(glcv);kTur='kol';kemikYenile();
   $('#kemikYazi').textContent=simdi.kemik.length?'Yanlış çizgiye dokun, silinsin.':'';ipucu(ilk&&simdi.kemik.length?'Kollarını ve bacaklarını buldum! Yanlışsa dokunup sil, yenisini kalemle çiz.':'Aşağıdan bir parça seç, üstünden kalemle çiz.',5)}
 
 // ---- sahne
