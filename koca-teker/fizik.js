@@ -87,7 +87,7 @@ function yolKur(lv){
  koy('yol');yurut(14,null,0);const basla=10;
  for(const c of lv.yol){const e=typeof c[c.length-1]=='object'?c[c.length-1]:{};let i0=P.length,n0=P.length;
   if(c[0]=='S')i0=yurut(c[1]);
-  else if(c[0]=='T')i0=yurut(abs(c[1])*PI/180*c[2],null,c[1]*PI/180);
+  else if(c[0]=='T')i0=yurut(abs(c[1])*PI/180*c[2],c[3]?t=>c[3]*t*t*(3-2*t):null,c[1]*PI/180);
   else if(c[0]=='U')i0=yurut(c[2],t=>c[1]*t*t*(3-2*t));
   else if(c[0]=='W')i0=yurut(c[1]*c[3],t=>c[2]*(1-cos(t*c[1]*2*PI))/2,0);
   else if(c[0]=='N'){const w0=w;for(let i=1;i<=12;i++){w=w0+(c[1]-w0)*i/12;yurut(1)}}
@@ -117,6 +117,27 @@ function yolKur(lv){
   if(i==b+8||(i>b+8&&(i-b-8)%70==0&&u-i>=70))CP.push(i)}
  N.forEach((o,i)=>{o.no=i});
  return{P,N,D,BOS,CP,basla,bitis,tur:'yol',lv,top:N.filter(o=>o.t=='para').length}}
+
+/* ---- Pist Yap: her harf bir parça; her parça kendi yaklaşma ve iniş yoluyla gelir, hangi sırayla dizilirse dizilsin sürülebilir ---- */
+const PARCA={
+ d:['Düz',()=>[['S',60,{p:'c'}]]],l:['Sola',()=>[['T',45,60,2]]],r:['Sağa',()=>[['T',-45,60,2]]],
+ z:['Zıpla',()=>[['S',50,{p:'c'}],['R',5,18],['G',28,-3],['S',95,{p:'c'}]]],
+ i:['Dev uçuş',()=>[['S',55,{p:'c',o:[['ok',.6,0]]}],['R',6,20],['G',44,-14],['S',125,{p:'c'}]]],
+ w:['Dalga',()=>[['W',4,2.3,21],['S',25]]],h:['Halka',()=>[['S',45],['L'],['S',45,{p:'c'}]]],
+ t:['Trambolin',()=>[['S',150,{o:[['tramp',.22,0]]}]]],k:['Dönen kol',()=>[['S',85,{p:'z',o:[['kol',.55,0]]}]]],
+ b:['Bovling',()=>[['S',85,{p:'c',o:[['lobut',.65,0]]}]]],a:['Arabalar',()=>[['S',90,{p:'c',o:[['araba',.3,-3],['araba',.5,3],['araba',.7,-1]]}]]],
+ y:['Yokuş',()=>[['U',15,80],['S',15]]]},PEN=30;
+// yeni kısım eski yolun içinden geçiyor mu
+function cakisir(Y,bas){const P=Y.P,A=[];for(let i=0;i<P.length;i+=3)A.push([i,P[i].x,P[i].y,P[i].z,6]);
+ for(const b of Y.BOS){const p=P[b.i],q=P[b.i+1];for(const t of[.25,.5,.75])A.push([b.i,p.x+(q.x-p.x)*t,p.y+2,p.z+(q.z-p.z)*t,9])}
+ for(const d of Y.D)for(const t of[-8,0,8])A.push([d.i,d.x+sin(d.h)*t-cos(d.h)*d.kay/2,d.y+3,d.z+cos(d.h)*t+sin(d.h)*d.kay/2,26]);
+ const yeni=A.filter(a=>a[0]>=bas);for(const a of yeni)for(const b of A){if(abs(a[0]-b[0])<42)continue;const u=a[1]-b[1],v=a[3]-b[3];if(u*u+v*v<290){const d=a[2]-b[2];if(d>0?d<b[4]+2.5:-d<a[4]+2.5)return true}}return false}
+const pistBel=new Map([['',[]]]);
+// dizi -> yol parçaları; yer yoksa null. Önüne yol çıkarsa kendiliğinden üstünden geçer.
+function pistYol(d){if(pistBel.has(d))return pistBel.get(d);const on=pistYol(d.slice(0,-1));let son=null;if(on){const bas=yolKur({yol:on,sonsuz:1}).P.length;
+  for(const e of[[],[['U',14,75]],[['U',-14,75]],[['U',28,130]],[['U',-28,130]]]){const yol=on.concat(e,PARCA[d[d.length-1]][1]());if(!cakisir(yolKur({yol:yol.concat([['S',70]]),sonsuz:1}),max(0,bas-2))){son=yol;break}}}
+ if(pistBel.size>600)pistBel.clear(),pistBel.set('',[]);pistBel.set(d,son);return son}
+const pist=(d,tema)=>{const y=pistYol(d);return y&&{ad:'Senin pistin',tema,yol:y.concat([['S',70,{p:'c'}]]),pist:1,sonsuz:0}};
 
 // yol üstünde yer: {y, d, i, e(ileri eğim), h, w, kor} ya da null
 function yolYer(Y,x,z,ip,gen){const P=Y.P;let en=1e9,iy=ip;
@@ -277,5 +298,5 @@ function dunya(mod,no,lv){const o={olay:[],zaman:0,para:0,toplanan:0,kirilan:0,b
  return o}
 function yildiz(D){if(D.tur=='yol'){const p=D.toplanan/D.yol.top;return 1+(p>=.5)+(p>=.8||(p>=.5&&D.k.taklaSay>=2))}
  const b=D.hedef*3.2;return D.sure<b?3:D.sure<b*1.7?2:1}
-K.F={sonsuzEtap,yolKur,GOSTERI,YIKIM,dunya,adim,dogur,yolYer,arenaYer,donguKonum,yildiz,aci,kis,rasgele};
+K.F={PARCA,PEN,pist,sonsuzEtap,yolKur,GOSTERI,YIKIM,dunya,adim,dogur,yolYer,arenaYer,donguKonum,yildiz,aci,kis,rasgele};
 })(typeof window!='undefined'?window:globalThis);
