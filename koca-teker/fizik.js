@@ -32,13 +32,49 @@ const EK={
  e:[['S',80,{p:'c',o:[['top',.3,0],['top',.8,0]]}],['T',40,60],['W',3,2.4,21],['S',55,{p:'z'}],['R',5.5,19],['G',30,-4],['S',100,{p:'c'}]]};
 ['a','ba','ca','ab','cd','eb','bc','ad','ec','bde'].forEach((e,i)=>{GOSTERI[i].yol=GOSTERI[i].yol.concat(...[...e].map(q=>EK[q]))});
 
+/* 11-20: trambolin (tramp), dönen kol (kol) ve dev düşüşler */
+GOSTERI.push(
+ {ad:'Trambolin',tema:10,yol:B(['S',70,{p:'c'}],['S',120,{o:[['tramp',.2,0]]}],['T',40,60],['S',60,{p:'z'}],['S',130,{o:[['tramp',.2,0],['kutu',.88,-3],['kutu',.88,0],['kutu',.88,3]]}],['R',5.5,19],['G',32,-4],['S',90,{p:'c'}],['T',-40,60],['S',70,{p:'c',o:[['ok',.8,0]]}],['R',6,20],['G',40,-5],['S',200,{o:[['tramp',.5,0]]}],['L'],['S',90,{p:'c'}])},
+ {ad:'Dönen Kollar',tema:11,yol:B(['S',80,{p:'c'}],['S',110,{p:'c',o:[['kol',.35,0],['kol',.85,0]]}],['R',5,18],['G',28,-3],['S',95,{p:'c'}],['T',50,60],['W',4,2.4,21],['S',90,{o:[['kol',.5,0]]}],['T',-50,60],['S',60,{p:'z',o:[['ok',.7,0]]}],['R',6,20],['G',40,-5],['S',110,{p:'c',o:[['kol',.9,0]]}],['L'],['S',110,{o:[['top',.4,0],['kol',.85,0]]}],['R',5,18],['G',26,-3],['S',95,{p:'c'}])},
+ {ad:'Dev Düşüş',tema:12,yol:B(['S',60,{p:'c'}],['U',18,90],['S',60,{p:'c'}],['R',4,16],['G',34,-16],['S',130,{p:'c'}],['T',-45,60],['U',16,80],['S',60,{p:'z'}],['R',5,18],['G',40,-18],['S',140,{p:'c',o:[['lobut',.85,0]]}],['T',45,60],['S',140,{o:[['tramp',.25,0]]}],['U',20,100],['S',60],['R',5,18],['G',44,-22],['S',140,{p:'c'}])},
+ {ad:'Üçlü Halka',tema:13,yol:B(['S',80,{p:'c'}],['L'],['S',45,{p:'c'}],['L'],['S',45,{p:'c'}],['L'],['S',90,{p:'z',o:[['ok',.8,0]]}],['R',6,20],['G',42,-6],['S',110,{p:'c',o:[['araba',.7,-3.5],['araba',.7,0],['araba',.7,3.5]]}],['T',60,60],['W',5,2.6,21],['S',90,{o:[['kol',.5,0]]}],['T',-60,60],['S',80,{p:'c'}],['L'],['S',60,{p:'c'}],['R',5.5,19],['G',32,-4],['S',110,{p:'c'}])},
+ {ad:'Dar Köprüler',tema:14,yol:B(['S',60,{p:'c'}],['N',8.5],['S',80,{p:'c'}],['T',50,55],['S',50,{p:'c'}],['T',-50,55],['N',14],['S',60],['R',5,17],['G',28,-4],['S',90,{p:'c'}],['E',0],['N',9.5],['S',60,{p:'c'}],['T',-45,65],['S',50,{p:'c'}],['N',14],['E',1],['S',150,{o:[['tramp',.25,0]]}],['R',5.5,19],['G',34,-5],['S',95,{p:'c',o:[['top',.85,0]]}],['N',9],['W',4,2,21,{p:'c'}],['N',14],['S',70],['R',5,18],['G',28,-4],['S',95,{p:'c'}])},
+ {ad:'Zıp Zıp Yol',tema:15,yol:B(['S',60,{p:'c'}],['S',260,{o:[['tramp',.1,0],['tramp',.42,0],['tramp',.74,0]]}],['T',45,60],['S',60,{p:'z',o:[['ok',.7,0]]}],['R',6,20],['G',42,-5],['S',230,{o:[['tramp',.38,0],['tramp',.72,0]]}],['T',-45,60],['W',5,2.5,21],['S',60],['R',5.5,19],['G',32,-5],['S',210,{o:[['tramp',.5,0]]}])},
+ {ad:'Hurda Yağmuru',tema:2,yol:B(['S',70,{p:'c'}],['S',150,{p:'c',o:[['araba',.1,-3],['araba',.2,3],['araba',.3,0],['araba',.42,-4],['araba',.42,1],['varil',.55,3],['araba',.66,-2],['araba',.78,3],['araba',.9,0]]}],['R',5,18],['G',30,-4],['S',110,{o:[['araba',.75,-4],['araba',.75,0],['araba',.75,4]]}],['T',45,60],['S',100,{o:[['kol',.4,0],['lobut',.85,0]]}],['T',-45,60],['S',60,{o:[['ok',.7,0]]}],['R',6,20],['G',42,-6],['S',170,{p:'c',o:[['araba',.5,-3],['araba',.6,3],['araba',.7,0],['lobut',.88,0]]}],['L'],['S',100,{p:'c'}])},
+ {ad:'Gece Uçuşu',tema:9,yol:B(['S',70,{p:'c',o:[['ok',.7,0]]}],['R',6,20],['G',44,-6],['S',95,{p:'c',o:[['ok',.85,0]]}],['R',6,20],['G',44,-6],['S',95,{p:'z',o:[['ok',.85,0]]}],['R',6,20],['G',46,-8],['S',100,{p:'c'}],['L'],['S',100,{o:[['top',.5,0],['kol',.95,0]]}],['T',60,60],['U',14,80],['S',55,{p:'c'}],['R',5,18],['G',42,-18],['S',140,{p:'c'}],['T',-60,60],['S',70,{p:'c',o:[['ok',.7,0]]}],['R',6,20],['G',44,-6],['S',110,{p:'c'}])},
+ {ad:'Çılgın Karışık',tema:11,yol:B(['S',70,{p:'c'}],['L'],['S',110,{o:[['kol',.5,0],['top',.9,0]]}],['R',5.5,19],['G',34,-4],['S',180,{p:'c',o:[['tramp',.5,0]]}],['T',-60,60],['N',9],['W',4,2.2,21,{p:'c'}],['N',14],['S',70,{o:[['ok',.7,0]]}],['R',6,20],['G',44,-8],['S',120,{o:[['lobut',.85,0]]}],['T',60,60],['U',18,90],['S',60],['R',5,18],['G',42,-20],['S',130,{p:'c'}],['L'],['S',60,{p:'c'}],['L'],['S',100,{p:'c',o:[['kol',.85,0]]}])},
+ {ad:'Efsane Final',tema:14,yol:B(['S',70,{p:'c',o:[['ok',.7,0]]}],['R',6,20],['G',44,-5],['S',100,{p:'c',o:[['kol',.9,0]]}],['T',50,60],['S',230,{o:[['tramp',.12,0],['tramp',.5,0]]}],['L'],['S',45],['L'],['S',45],['L'],['S',90,{p:'z',o:[['top',.5,0],['top',.9,0]]}],['T',-50,60],['U',22,100],['S',60,{p:'c'}],['R',5,18],['G',46,-24],['S',150,{p:'c',o:[['lobut',.8,0]]}],['W',5,2.6,21],['S',70,{o:[['ok',.7,0]]}],['R',6,20],['G',44,-8],['S',190,{p:'c',o:[['araba',.55,-3.5],['araba',.55,0],['araba',.55,3.5],['lobut',.85,0]]}])});
+
+/* ---- Sonsuz Yol: her etap tohumdan kurulur, etap ilerledikçe zorlaşır ---- */
+function sonsuzEtap(tohum,e,onceki){const R=rasgele(tohum*131+e*17),z=min(1,e/10),sec=l=>l[R()*l.length|0],yon=R()<.5?1:-1;let don=yon;
+ const PAR={
+  zipla:()=>{const g=22+z*16+R()*6,h=g>30;return[['S',60,{p:sec(['c','z']),o:h?[['ok',.7,0]]:[]}],['R',h?6:5,h?20:18],['G',Math.round(g),-3-Math.round(R()*3)],['S',95,{p:'c'}]]},
+  dalga:()=>[['W',3+(R()*3|0),1.8+z*.8,21],['S',50,{p:'z'}]],
+  bovling:()=>[['S',100,{p:'c',o:[['lobut',.8,0]]}]],
+  araba:()=>[['S',110,{p:'c',o:[.15,.35,.55,.75,.92].map(t=>['araba',t,(R()-.5)*8])}]],
+  halka:()=>[['S',50],['L'],['S',60,{p:'c'}]].concat(R()<z*.6?[['L'],['S',60,{p:'c'}]]:[]),
+  tramp:()=>[['S',150,{o:[['tramp',.2,0]]}]].concat(R()<.5?[['S',120,{o:[['tramp',.15,0]]}]]:[]),
+  top:()=>[['S',110,{p:'c',o:[['top',.35,0],['top',.8,0]]}]],
+  kol:()=>[['S',110,{p:'c',o:[['kol',.4,0]].concat(R()<z?[['kol',.9,0]]:[])}]],
+  dusus:()=>[['U',14+Math.round(z*6),80],['S',55,{p:'c'}],['R',5,18],['G',36+Math.round(z*6),-16-Math.round(z*4)],['S',130,{p:'c'}]],
+  dar:()=>[['N',10-z*1.5],['S',70,{p:'c'}],['N',14],['S',40]]};
+ const ad=['zipla','dalga','bovling','araba','tramp'].concat(e>0?['halka','top']:[],e>1?['kol','dusus','dar']:[]);
+ let yol=[['S',40,{p:'c'}]],son='';const say=4+(e>2)+(e>5);
+ for(let i=0;i<say;i++){let a;do a=sec(ad);while(a==son);if(i%2&&son!='zipla'&&son!='dusus')a='zipla';son=a;yol=yol.concat(PAR[a]());if(i<say-1&&R()<.75){yol.push(['T',don*(30+R()*25|0),60]);don=-don}}
+ yol.push(['S',70,{p:'c'}]);let tema;do tema=R()*16|0;while(tema===onceki);return{ad:e?(e+1)+'. Etap':'Sonsuz Yol',tema,yol,sonsuz:1}}
+
 /* ---- Yıkım bölümleri: n = tür sayıları, rakip = rakip kamyon sayısı ---- */
 const YIKIM=[
  {ad:'Kum Ocağı',tema:'kum',r:50,tepe:3,n:{kutu:7,araba:4,varil:3},rakip:1},
  {ad:'Kar Meydanı',tema:'kar',r:54,tepe:4,n:{kutu:7,araba:5,varil:4,kule:1},rakip:2},
  {ad:'Hurdalık',tema:'hurda',r:56,tepe:4,n:{kutu:6,araba:8,varil:5,kule:2},rakip:3},
  {ad:'Gece Stadı',tema:'gece',r:58,tepe:5,n:{kutu:8,araba:6,varil:6,kule:3},rakip:4},
- {ad:'Ay Üssü',tema:'ay',r:60,tepe:6,n:{kutu:8,araba:5,varil:7,kule:4},rakip:5,yc:10}
+ {ad:'Ay Üssü',tema:'ay',r:60,tepe:6,n:{kutu:8,araba:5,varil:7,kule:4},rakip:5,yc:10},
+ {ad:'Dev Kamyon',tema:'orman',r:58,tepe:5,n:{kutu:8,araba:6,varil:6,kule:2},rakip:3,dev:1},
+ {ad:'Şeker Arena',tema:'seker',r:62,tepe:6,n:{kutu:12,araba:6,varil:6,kule:7},rakip:5},
+ {ad:'Buz Pisti',tema:'buz',r:62,tepe:5,n:{kutu:9,araba:10,varil:8,kule:4},rakip:6},
+ {ad:'Lav Çukuru',tema:'lav',r:64,tepe:6,n:{kutu:10,araba:9,varil:14,kule:4},rakip:6},
+ {ad:'Kral Kamyon',tema:'kral',r:66,tepe:6,n:{kutu:10,araba:8,varil:9,kule:5},rakip:5,dev:2}
 ];
 
 function yolKur(lv){
@@ -69,11 +105,12 @@ function yolKur(lv){
   if(e.p)for(let m=5;m<n-2;m+=e.p=='z'?5:7)nes('para',n0+m,e.p=='z'?sin(m/9)*4:0);
   for(const o of e.o||[]){const i=min(P.length-1,n0+Math.round(o[1]*n));
    if(o[0]=='lobut')for(let r=0;r<4;r++)for(let q=0;q<=r;q++)nes('lobut',min(P.length-1,i+r*2),(q-r/2)*2.4);
-   else nes(o[0],i,o[2],o[0]=='top'?{faz:i*.7}:null)}
+   else nes(o[0],i,o[2],o[0]=='top'||o[0]=='kol'?{faz:i*.7}:null);
+   if(o[0]=='tramp'){const p=P[i];for(let q=1;q<=5;q++){const t=q*.28;N.push({t:'para',i,d:0,x:p.x+sin(p.h)*31*t,z:p.z+cos(p.h)*31*t,y:p.y+20*t-YC/2*t*t,h:p.h,hava:1})}}}
  }
  const bitis=P.length-46;
  // bitişten sonra çarpılacak kutu duvarı
- for(let q=-2;q<=2;q++)for(let k=0;k<2;k++)nes('kutu',bitis+22,q*2.3,{kat:k,son:1});
+ if(!lv.sonsuz)for(let q=-2;q<=2;q++)for(let k=0;k<2;k++)nes('kutu',bitis+22,q*2.3,{kat:k,son:1});
  // kayıt noktaları: her parçanın başı ve uzun parçalarda 70 metrede bir
  for(let i=0,b=0;i<P.length;i++){if(i&&P[i].sec!=P[i-1].sec)b=i;
   let u=i;while(u<P.length&&P[u].sec==P[i].sec&&u-i<70)u++;
@@ -172,9 +209,12 @@ function yolKural(D,k,Z,dt){const Y=D.yol,P=Y.P,ol=D.olay;
  for(const o of Y.N){if(o.yok||o.i<k.i-45||o.i>k.i+45)continue;
   if(o.t=='top'){o.sal=sin(D.zaman*1.7+o.faz);const dd=o.sal*Z.w*.48,ox=o.x-cos(o.h)*dd,oz=o.z+sin(o.h)*dd;
    if((ox-k.x)**2+(oz-k.z)**2<10&&k.y<o.y+4&&!(k.carpT>D.zaman)){k.carpT=D.zaman+.8;k.yan+=(Z.d>dd?1:-1)*13;k.v*=.6;k.yayV-=3;ol.push({t:'carp',x:ox,y:o.y+2,z:oz})}continue}
+  if(o.t=='kol'){o.aci=D.zaman*1.5+o.faz;const a=o.h+o.aci,u=k.x-o.x,w=k.z-o.z,L=Z.w/2-.6,b=kis(u*sin(a)+w*cos(a),-L,L),ex=u-sin(a)*b,ez=w-cos(a)*b;
+   if(ex*ex+ez*ez<4.4&&k.y<o.y+2.4&&!(k.carpT>D.zaman)){k.carpT=D.zaman+1;k.yan+=(Z.d>0?1:-1)*(abs(Z.d)>Z.w*.3?-9:10);k.v*=.55;k.yayV-=3;ol.push({t:'carp',x:o.x+sin(a)*b,y:o.y+1.8,z:o.z+cos(a)*b})}continue}
   const dx=o.x-k.x,dz=o.z-k.z,il=dx*sin(k.h)+dz*cos(k.h),yn=-dx*cos(k.h)+dz*sin(k.h),dy=o.y+(o.kat||0)*2-k.y;
   if(o.t=='para'){if(abs(il)<3&&abs(yn)<2.9&&abs(dy)<(o.hava?4.5:3.2)){o.yok=1;D.para++;D.toplanan++;ol.push({t:'para',o})}}
   else if(o.t=='halka'){if(abs(il)<2.5&&abs(yn)<6&&abs(dy)<6){o.yok=1;D.para+=5;k.nitro=min(1,k.nitro+.4);ol.push({t:'halka',o})}}
+  else if(o.t=='tramp'){if(k.yerde&&abs(il)<2.8&&abs(yn)<5.4){k.vy=20;k.y+=.3;k.yerde=false;k.havada=0;k.v=max(k.v,24);k.yayV+=5;ol.push({t:'zipla'})}}
   else if(o.t=='ok'){if(k.yerde&&abs(il)<2.5&&abs(yn)<4.5){if(!(k.okT>D.zaman)){k.okT=D.zaman+1;ol.push({t:'hiz'})}k.v=max(k.v,40);k.hizT=1.6}}
   else if(abs(il)<3&&abs(yn)<(o.t=='araba'?2.9:2.4)&&dy>-2.5&&dy<3.2){o.yok=1;k.v*=o.t=='araba'?.95:.985;if(o.t=='araba'&&k.yerde){k.yayV+=3.5}D.para+=o.t=='araba'?5:1;D.kirilan++;ol.push({t:'kir',o,hiz:k.v,h:k.h})}
  }}
@@ -199,6 +239,7 @@ function arenaKur(lv,no){const R=rasgele(77+no*13),T=[],N=[];
  for(const t of ['kule','araba','varil','kutu'])for(let i=0;i<(lv.n[t]||0);i++)for(let d=0;d<400;d++){const a=R()*2*PI,m=Math.sqrt(R())*(lv.r-7),x=sin(a)*m,z=cos(a)*m;
   if(bos(x,z,CAP[t]+1)){N.push({t,x,z,y:0,r:CAP[t],h:R()*6,no:N.length});break}}
  const rak=[];for(let i=0;i<lv.rakip;i++){const a=i/lv.rakip*2*PI+1,m=lv.r*.75;rak.push({x:sin(a)*m,z:cos(a)*m,y:0,h:a+PI,v:0,can:3,kx:0,kz:0,hx:0,hz:0,sure:0,bas:0,no:i,bek:0})}
+ for(let i=0;i<(lv.dev||0);i++){const a=i*PI+.4,m=lv.r*.6;rak.push({x:sin(a)*m,z:cos(a)*m,y:0,h:a+PI,v:0,can:9,dev:1,kx:0,kz:0,hx:0,hz:0,sure:0,bas:0,no:rak.length,bek:0})}
  return{tur:'arena',lv,r:lv.r,T,N,rak,yc:lv.yc||0,hedef:N.length+rak.length,kalan:N.length+rak.length}}
 function arenaYer(D,x,z){let y=0,ex=0,ez=0;for(const t of D.T){const dx=x-t.x,dz=z-t.z,q=Math.hypot(dx,dz);if(q<t.r){const a=PI*q/t.r;y+=t.y*(1+cos(a))/2;if(q>.01){const s=-t.y*PI/t.r*sin(a)/2;ex+=s*dx/q;ez+=s*dz/q}}}
  const e=Math.hypot(ex,ez);return{var:true,y,d:0,i:0,e,h:e?Math.atan2(ex,ez):0,w:99,ref:y}}
@@ -217,24 +258,24 @@ function arenaKural(D,k,g,dt){const ol=D.olay;
  for(const r of D.rak){if(r.can<=0)continue;r.sure-=dt;r.bek=max(0,r.bek-dt);
   if(r.sure<=0){r.sure=2.5+((r.no*7+D.zaman*3)%3);if((r.no+Math.floor(D.zaman/5))%3==0){r.hx=k.x;r.hz=k.z}else{const a=(D.zaman*1.3+r.no*2.1)%(2*PI),u=D.r*.65;r.hx=sin(a)*u;r.hz=cos(a)*u}}
   const f=aci(Math.atan2(r.hx-r.x,r.hz-r.z)-r.h);r.h+=kis(f*2,-1.5,1.5)*dt;
-  r.v+=((r.bek?0:12)-r.v)*min(1,1.5*dt);r.kx*=Math.exp(-2*dt);r.kz*=Math.exp(-2*dt);
+  r.v+=((r.bek?0:r.dev?10:12)-r.v)*min(1,1.5*dt);r.kx*=Math.exp(-2*dt);r.kz*=Math.exp(-2*dt);
   r.x+=(sin(r.h)*r.v+r.kx)*dt;r.z+=(cos(r.h)*r.v+r.kz)*dt;
   const mm=Math.hypot(r.x,r.z);if(mm>D.r-3){r.x*=(D.r-3)/mm;r.z*=(D.r-3)/mm;r.sure=0}
   const Z=arenaYer(D,r.x,r.z);r.y+=(Z.y-r.y)*min(1,12*dt);r.bas+=(Math.atan(Z.e*cos(aci(Z.h-r.h)))-r.bas)*min(1,10*dt);
   const dx=r.x-k.x,dz=r.z-k.z,q=Math.hypot(dx,dz)||1;
-  if(q<4.3&&abs(r.y-k.y)<3.5){const yk=(sin(k.h)*k.v*dx+cos(k.h)*k.v*dz)/q,ters=-(sin(r.h)*r.v*dx+cos(r.h)*r.v*dz)/q;
-   const it=4.3-q;r.x+=dx/q*it;r.z+=dz/q*it;
-   if(yk+ters>6&&!r.bek){if(yk>4)rakVur(D,r,k.v>28?2:1,dx,dz);r.bek=1;k.v*=.55;k.yan+=(-dx*cos(k.h)+dz*sin(k.h))/q*-5;k.yayV-=2.5;ol.push({t:'carp',x:r.x-dx/2,y:k.y+2,z:r.z-dz/2})}}
+  const DY=r.dev?6.6:4.3;if(q<DY&&abs(r.y-k.y)<(r.dev?7:3.5)){const yk=(sin(k.h)*k.v*dx+cos(k.h)*k.v*dz)/q,ters=-(sin(r.h)*r.v*dx+cos(r.h)*r.v*dz)/q;
+   const it=DY-q;if(r.dev){k.x-=dx/q*it;k.z-=dz/q*it}else{r.x+=dx/q*it;r.z+=dz/q*it}
+   if(yk+ters>6&&!r.bek){if(yk>4)rakVur(D,r,k.v>28?2:1,dx,dz);r.bek=1;k.v*=r.dev?-.5:.55;k.yan+=(-dx*cos(k.h)+dz*sin(k.h))/q*-5;k.yayV-=2.5;ol.push({t:'carp',x:r.x-dx/2,y:k.y+2,z:r.z-dz/2})}}
  }
  if(!D.bitti&&D.kalan<=0){D.bitti=true;D.sure=D.zaman;ol.push({t:'bitti'})}}
-function rakVur(D,r,n,dx,dz){const q=Math.hypot(dx,dz)||1;r.can-=n;r.kx=dx/q*22;r.kz=dz/q*22;r.bek=1;
- if(r.can<=0){D.kalan--;D.para+=15;D.kirilan++;D.olay.push({t:'rakipBitti',r,x:r.x,y:r.y+1.5,z:r.z})}else D.olay.push({t:'rakipVur',r})}
+function rakVur(D,r,n,dx,dz){const q=Math.hypot(dx,dz)||1;r.can-=n;const it=r.dev?8:22;r.kx=dx/q*it;r.kz=dz/q*it;r.bek=1;
+ if(r.can<=0){D.kalan--;D.para+=r.dev?100:15;D.kirilan++;D.olay.push({t:'rakipBitti',r,x:r.x,y:r.y+1.5,z:r.z})}else D.olay.push({t:'rakipVur',r})}
 
-function dunya(mod,no){const o={olay:[],zaman:0,para:0,toplanan:0,kirilan:0,bitti:false,sira:[],mod,no};
- if(mod=='gosteri'){o.tur='yol';o.yol=yolKur(GOSTERI[no]);const p=o.yol.P[o.yol.basla];o.k=kamyon(p.x,p.y,p.z,p.h);o.k.i=o.yol.basla}
+function dunya(mod,no,lv){const o={olay:[],zaman:0,para:0,toplanan:0,kirilan:0,bitti:false,sira:[],mod,no};
+ if(mod=='gosteri'){o.tur='yol';o.yol=yolKur(lv||GOSTERI[no]);const p=o.yol.P[o.yol.basla];o.k=kamyon(p.x,p.y,p.z,p.h);o.k.i=o.yol.basla}
  else{Object.assign(o,arenaKur(YIKIM[no],no));o.k=kamyon(0,arenaYer(o,0,0).y,0,0)}
  return o}
 function yildiz(D){if(D.tur=='yol'){const p=D.toplanan/D.yol.top;return 1+(p>=.5)+(p>=.8||(p>=.5&&D.k.taklaSay>=2))}
  const b=D.hedef*3.2;return D.sure<b?3:D.sure<b*1.7?2:1}
-K.F={GOSTERI,YIKIM,dunya,adim,dogur,yolYer,arenaYer,donguKonum,yildiz,aci,kis,rasgele};
+K.F={sonsuzEtap,yolKur,GOSTERI,YIKIM,dunya,adim,dogur,yolYer,arenaYer,donguKonum,yildiz,aci,kis,rasgele};
 })(typeof window!='undefined'?window:globalThis);
